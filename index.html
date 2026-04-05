@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal AAS PAI SMK 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #070F0B;
+            --bg2: #0D1A14;
+            --card: #122B20;
+            --card2: #1A3D2E;
+            --border: #2A5A42;
+            --fg: #E8F5EC;
+            --muted: #8BAF9A;
+            --accent: #D4A843;
+            --accent2: #F0C65C;
+            --correct: #22C55E;
+            --correct-bg: rgba(34,197,94,0.15);
+            --wrong: #EF4444;
+            --wrong-bg: rgba(239,68,68,0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-display { font-family: 'Playfair Display', serif; }
+
+        /* Latar belakang animasi */
+        .bg-pattern {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background:
+                radial-gradient(ellipse 600px 400px at 20% 30%, rgba(13,80,60,0.4), transparent),
+                radial-gradient(ellipse 500px 500px at 80% 70%, rgba(212,168,67,0.08), transparent),
+                radial-gradient(ellipse 300px 300px at 50% 50%, rgba(42,90,66,0.2), transparent);
+        }
+
+        .bg-grid {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background-image:
+                linear-gradient(rgba(42,90,66,0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(42,90,66,0.07) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .content-wrapper { position: relative; z-index: 1; }
+
+        /* Animasi masuk */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeSlideRight {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(212,168,67,0.2); }
+            50% { box-shadow: 0 0 40px rgba(212,168,67,0.4); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes timerPulse {
+            0%, 100% { color: var(--wrong); }
+            50% { color: #ff8888; }
+        }
+
+        .anim-fade-up { animation: fadeSlideUp 0.6s ease-out both; }
+        .anim-fade-right { animation: fadeSlideRight 0.5s ease-out both; }
+        .anim-pop { animation: popIn 0.4s ease-out both; }
+        .anim-shake { animation: shake 0.5s ease-out; }
+        .anim-float { animation: float 3s ease-in-out infinite; }
+
+        /* Kartu soal */
+        .question-card {
+            background: linear-gradient(145deg, var(--card), var(--bg2));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Pilihan jawaban */
+        .option-btn {
+            background: var(--bg2);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 18px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            color: var(--fg);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .option-btn:hover:not(.disabled) {
+            border-color: var(--accent);
+            background: rgba(212,168,67,0.08);
+            transform: translateX(4px);
+        }
+        .option-btn .option-letter {
+            flex-shrink: 0;
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            background: var(--card2);
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800;
+            font-size: 0.85rem;
+            transition: all 0.25s ease;
+        }
+        .option-btn:hover:not(.disabled) .option-letter {
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
+        }
+        .option-btn.selected-correct {
+            border-color: var(--correct);
+            background: var(--correct-bg);
+        }
+        .option-btn.selected-correct .option-letter {
+            background: var(--correct);
+            color: white;
+            border-color: var(--correct);
+        }
+        .option-btn.selected-wrong {
+            border-color: var(--wrong);
+            background: var(--wrong-bg);
+            animation: shake 0.4s ease;
+        }
+        .option-btn.selected-wrong .option-letter {
+            background: var(--wrong);
+            color: white;
+            border-color: var(--wrong);
+        }
+        .option-btn.show-correct {
+            border-color: var(--correct);
+            background: var(--correct-bg);
+        }
+        .option-btn.show-correct .option-letter {
+            background: var(--correct);
+            color: white;
+            border-color: var(--correct);
+        }
+        .option-btn.disabled { cursor: default; opacity: 0.7; }
+        .option-btn.disabled:hover { transform: none; border-color: var(--border); background: var(--bg2); }
+
+        /* Tombol utama */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #C4922E);
+            color: var(--bg);
+            font-weight: 800;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 32px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            letter-spacing: 0.02em;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212,168,67,0.35);
+        }
+
+        .btn-secondary {
+            background: var(--card2);
+            color: var(--fg);
+            font-weight: 700;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 28px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        /* Progress bar */
+        .progress-track {
+            width: 100%; height: 8px;
+            background: var(--bg2);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            border-radius: 99px;
+            transition: width 0.5s ease;
+        }
+
+        /* Timer */
+        .timer-display {
+            font-variant-numeric: tabular-nums;
+            font-weight: 800;
+        }
+        .timer-warning { animation: timerPulse 1s infinite; }
+
+        /* Pembahasan */
+        .pembahasan-box {
+            background: linear-gradient(135deg, rgba(212,168,67,0.08), rgba(212,168,67,0.03));
+            border: 1px solid rgba(212,168,67,0.3);
+            border-radius: 12px;
+            padding: 16px 20px;
+        }
+
+        /* Layar hasil */
+        .result-circle {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            border: 6px solid var(--accent);
+            background: radial-gradient(circle, rgba(212,168,67,0.1), transparent);
+        }
+
+        /* Nomor soal grid */
+        .num-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 6px;
+        }
+        @media (max-width: 640px) {
+            .num-grid { grid-template-columns: repeat(5, 1fr); }
+        }
+        .num-dot {
+            width: 36px; height: 36px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem; font-weight: 700;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .num-dot.answered-correct { background: var(--correct); color: white; border-color: var(--correct); }
+        .num-dot.answered-wrong { background: var(--wrong); color: white; border-color: var(--wrong); }
+        .num-dot.current { border-color: var(--accent); box-shadow: 0 0 10px rgba(212,168,67,0.3); }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+        /* Responsif */
+        @media (max-width: 640px) {
+            .option-btn { padding: 12px 14px; font-size: 0.88rem; }
+            .option-btn .option-letter { width: 28px; height: 28px; font-size: 0.78rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="bg-grid"></div>
+
+    <div class="content-wrapper min-h-screen flex flex-col">
+
+        <!-- ========== LAYAR MULAI ========== -->
+        <section id="startScreen" class="flex-1 flex items-center justify-center p-4">
+            <div class="text-center max-w-lg mx-auto anim-fade-up">
+                <!-- Ikon dekoratif -->
+                <div class="mb-6 anim-float">
+                    <div class="inline-flex items-center justify-center w-24 h-24 rounded-full" style="background: linear-gradient(135deg, var(--card2), var(--card)); border: 2px solid var(--border);">
+                        <i class="fas fa-book-quran text-4xl" style="color: var(--accent);"></i>
+                    </div>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-4xl mb-3" style="color: var(--accent2);">
+                    Latihan Soal AAS PAI
+                </h1>
+                <p class="text-lg mb-2" style="color: var(--muted);">SMK Kurikulum Merdeka 2024/2025</p>
+                <div class="inline-block px-4 py-1.5 rounded-full text-sm font-bold mb-8" style="background: var(--card2); border: 1px solid var(--border); color: var(--accent);">
+                    40 Soal Pilihan Ganda &middot; 50 Menit
+                </div>
+
+                <!-- Info kartu -->
+                <div class="question-card p-5 mb-8 text-left">
+                    <h3 class="font-bold text-sm mb-3 uppercase tracking-wider" style="color: var(--accent);">Ketentuan Ujian</h3>
+                    <ul class="space-y-2.5 text-sm" style="color: var(--muted);">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-shuffle mt-0.5" style="color: var(--accent);"></i>
+                            <span>Soal akan ditampilkan secara <strong style="color: var(--fg);">acak</strong> setiap kali memulai</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-layer-group mt-0.5" style="color: var(--accent);"></i>
+                            <span>Tampil <strong style="color: var(--fg);">satu soal per halaman</strong> dengan feedback langsung</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-circle-check mt-0.5" style="color: var(--correct);"></i>
+                            <span>Jawaban benar/salah ditampilkan <strong style="color: var(--fg);">langsung setelah memilih</strong></span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-lightbulb mt-0.5" style="color: var(--accent);"></i>
+                            <span>Setiap soal disertai <strong style="color: var(--fg);">pembahasan</strong> untuk membantu belajar</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-clock mt-0.5" style="color: var(--wrong);"></i>
+                            <span>Waktu pengerjaan <strong style="color: var(--fg);">50 menit</strong>, otomatis selesai jika habis</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <button class="btn-primary text-lg px-10 py-4" onclick="startQuiz()" aria-label="Mulai latihan soal">
+                    <i class="fas fa-play mr-2"></i> Mulai Latihan
+                </button>
+            </div>
+        </section>
+
+        <!-- ========== LAYAR KUIS ========== -->
+        <section id="quizScreen" class="flex-1 flex flex-col" style="display:none;">
+            <!-- Header bar -->
+            <header class="sticky top-0 z-20 px-4 py-3" style="background: rgba(7,15,11,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);">
+                <div class="max-w-3xl mx-auto">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm font-bold px-3 py-1 rounded-lg" style="background: var(--card2); color: var(--accent);" id="questionCounter">1 / 40</span>
+                            <span class="text-xs font-bold px-2 py-1 rounded-md" style="background: var(--correct-bg); color: var(--correct);" id="scoreDisplay">
+                                <i class="fas fa-check mr-1"></i><span id="correctCount">0</span>
+                            </span>
+                            <span class="text-xs font-bold px-2 py-1 rounded-md" style="background: var(--wrong-bg); color: var(--wrong);" id="wrongDisplay">
+                                <i class="fas fa-xmark mr-1"></i><span id="wrongCount">0</span>
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-clock text-sm" style="color: var(--muted);"></i>
+                            <span class="timer-display text-sm" id="timerDisplay" style="color: var(--accent2);">50:00</span>
+                        </div>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressBar" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Konten soal -->
+            <main class="flex-1 px-4 py-6">
+                <div class="max-w-3xl mx-auto">
+                    <div id="questionContainer" class="anim-fade-up">
+                        <!-- Elemen soal -->
+                        <div class="mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--muted);" id="questionLabel">Al-Qur'an & Hadis</span>
+                        </div>
+                        <div class="question-card p-5 sm:p-7 mb-6">
+                            <p class="text-base sm:text-lg leading-relaxed font-semibold" id="questionText"></p>
+                        </div>
+
+                        <!-- Opsi jawaban -->
+                        <div class="space-y-3 mb-6" id="optionsContainer"></div>
+
+                        <!-- Pembahasan (tersembunyi awalnya) -->
+                        <div id="feedbackArea" style="display:none;" class="anim-pop">
+                            <div class="pembahasan-box mb-5">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i class="fas fa-lightbulb" style="color: var(--accent);"></i>
+                                    <span class="font-bold text-sm" style="color: var(--accent);">Pembahasan</span>
+                                </div>
+                                <p class="text-sm leading-relaxed" style="color: var(--muted);" id="pembahasanText"></p>
+                            </div>
+                            <button class="btn-primary w-full" id="nextBtn" onclick="nextQuestion()">
+                                Selanjutnya <i class="fas fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- ========== LAYAR HASIL ========== -->
+        <section id="resultScreen" class="flex-1 flex items-center justify-center p-4" style="display:none;">
+            <div class="max-w-2xl mx-auto text-center anim-fade-up">
+                <div class="result-circle mx-auto mb-6">
+                    <span class="text-4xl font-display font-black" id="finalScore" style="color: var(--accent2);">0</span>
+                    <span class="text-sm font-bold" style="color: var(--muted);">dari 40</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl mb-2" id="resultTitle" style="color: var(--fg);">Hasil Latihan</h2>
+                <p class="mb-6" style="color: var(--muted);" id="resultMessage"></p>
+
+                <!-- Statistik -->
+                <div class="grid grid-cols-3 gap-3 mb-8">
+                    <div class="question-card p-4">
+                        <div class="text-2xl font-black" style="color: var(--correct);" id="finalCorrect">0</div>
+                        <div class="text-xs font-bold mt-1" style="color: var(--muted);">Benar</div>
+                    </div>
+                    <div class="question-card p-4">
+                        <div class="text-2xl font-black" style="color: var(--wrong);" id="finalWrong">0</div>
+                        <div class="text-xs font-bold mt-1" style="color: var(--muted);">Salah</div>
+                    </div>
+                    <div class="question-card p-4">
+                        <div class="text-2xl font-black" style="color: var(--accent);" id="finalTime">50:00</div>
+                        <div class="text-xs font-bold mt-1" style="color: var(--muted);">Waktu</div>
+                    </div>
+                </div>
+
+                <!-- Grid nomor soal -->
+                <div class="question-card p-5 mb-8">
+                    <h3 class="font-bold text-sm mb-4 uppercase tracking-wider" style="color: var(--accent);">Ringkasan Jawaban</h3>
+                    <div class="num-grid" id="numGrid"></div>
+                    <div class="flex items-center justify-center gap-6 mt-4 text-xs" style="color: var(--muted);">
+                        <span class="flex items-center gap-2"><span class="w-3 h-3 rounded" style="background:var(--correct);"></span> Benar</span>
+                        <span class="flex items-center gap-2"><span class="w-3 h-3 rounded" style="background:var(--wrong);"></span> Salah</span>
+                    </div>
+                </div>
+
+                <button class="btn-primary text-lg px-10 py-4" onclick="restartQuiz()">
+                    <i class="fas fa-rotate-right mr-2"></i> Ulangi Latihan
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Notifikasi toast -->
+    <div id="toast" class="fixed top-4 right-4 z-50 px-5 py-3 rounded-xl font-bold text-sm shadow-2xl" style="display:none; background: var(--wrong); color: white;">
+        <span id="toastMsg"></span>
+    </div>
+
+    <script>
+    // =============================================
+    // DATABASE 40 SOAL PAI SMK
+    // =============================================
+    const allQuestions = [
+        {
+            label: "Al-Qur'an & Hadis — QS. Al Maidah: 48",
+            text: "Dalam berlomba-lomba melakukan kebaikan, seorang muslim seringkali menghadapi berbagai hambatan. Di bawah ini yang BUKAN merupakan hambatan dalam berbuat kebaikan adalah...",
+            options: [
+                "Rasa malas yang menghantui diri sendiri",
+                "Sifat sombong dan merasa sudah lebih baik dari orang lain",
+                "Lingkungan masyarakat yang kurang mendukung kegiatan positif",
+                "Terlalu sibuk mengejar dunia sehingga lupa akhirat",
+                "Adanya dorongan dan semangat dari lingkungan yang positif"
+            ],
+            answer: 4,
+            pembahasan: "Hambatan dalam berbuat kebaikan meliputi rasa malas, sombong, lingkungan negatif, dan terlalu sibuk dunia. Sedangkan dorongan dari lingkungan positif justru mempermudah berbuat kebaikan, bukan penghambat. QS. Al Maidah: 48 mengajarkan umat Islam untuk berlomba-lomba dalam kebaikan."
+        },
+        {
+            label: "Al-Qur'an & Hadis — Etos Kerja",
+            text: "Ahmad bekerja sebagai seorang teknisi dengan penuh dedikasi, tidak pernah mengeluh, dan selalu menyelesaikan pekerjaannya tepat waktu. Tujuan utama Ahmad bekerja tersebut dalam pandangan Islam adalah...",
+            options: [
+                "Mengumpulkan kekayaan sebanyak-banyaknya untuk masa depan",
+                "Mendapat promosi jabatan agar disegani rekan kerja",
+                "Sebagai ibadah untuk mencari rizki halal dan memberi manfaat bagi orang lain",
+                "Membuktikan bahwa dirinya lebih hebat dari teman-temannya",
+                "Menunjukkan kepada atasan agar gajinya dinaikkan"
+            ],
+            answer: 2,
+            pembahasan: "Dalam Islam, bekerja bukan sekadar mencari materi, melainkan ibadah jika dilakukan dengan niat ikhlas, cara yang halal, dan memberi manfaat. Ini sesuai dengan QS. At Taubah: 105 tentang etos kerja yang sungguh-sungguh."
+        },
+        {
+            label: "Al-Qur'an & Hadis — QS. An Nur: 2",
+            text: "Allah SWT berfirman: 'الزَّانِيَةُ وَالزَّانِي فَاجْلِدُوا كُلَّ وَاحِدٍ مِّنْهُمَا مِئَةَ جَلْدَةٍ...'. Kandungan utama dari potongan ayat tersebut adalah...",
+            options: [
+                "Perintah menetapkan hukuman bagi pelaku zina guna menjaga kehormatan",
+                "Anjuran untuk memaafkan pelaku zina jika menyesal",
+                "Larangan keras bagi laki-laki mendekati perempuan asing",
+                "Perintah mengisolasi pelaku zina dari masyarakat",
+                "Kewajiban menikahkan pelaku zina segera"
+            ],
+            answer: 0,
+            pembahasan: "QS. An Nur ayat 2 memerintahkan hukuman 100 jilid bagi pelaku zina (yang belum menikah/ghairu muhshan) sebagai bentuk menjaga kehormatan dan moralitas masyarakat. Hukuman ini bersifat tegas untuk memberikan efek jera."
+        },
+        {
+            label: "Al-Qur'an & Hadis — QS. Al Baqarah: 155",
+            text: "Perhatikan potongan QS. Al Baqarah: 155 'وَلَنَبْلُوَنَّكُم بِشَيْءٍ مِّنَ الْخَوْفِ وَالْجُوعِ...'. Kata الْخَوْفِ وَالْجُوعِ memiliki arti...",
+            options: [
+                "Kesenangan dan kebahagiaan",
+                "Kekayaan dan kemewahan",
+                "Rasa takut dan lapar",
+                "Kebingungan dan kesedihan",
+                "Kekuatan dan kesehatan"
+            ],
+            answer: 2,
+            pembahasan: "الْخَوْفِ (al-khauf) berarti rasa takut, dan الْجُوعِ (al-ju') berarti lapar. Ayat ini menjelaskan bahwa Allah akan menguji manusia dengan berbagai bentuk kesulitan termasuk rasa takut dan lapar sebagai bentuk ujian keimanan."
+        },
+        {
+            label: "Al-Qur'an & Hadis — Tajwid QS. Al Baqarah: 155",
+            text: "Pada potongan QS. Al Baqarah: 155 'وَلَنَبْلُوَنَّكُم بِشَيْءٍ مِّنَ الْخَوْفِ...', huruf خ pada kata الْخَوْفِ terdapat hukum tajwid...",
+            options: [
+                "Ikhfa Syafawi",
+                "Idgham Bilaghunnah",
+                "Izhar Khalqi",
+                "Ikhfa Haqiqi",
+                "Idgham Mutamatsilain"
+            ],
+            answer: 2,
+            pembahasan: "Huruf خ termasuk huruf izhar khalqi (حروف الحلق) yang terdiri dari 6 huruf: ا، ه، ع، ح، غ، خ. Ketika nun mati atau tanwin bertemu huruf-huruf ini, maka dibaca izhar (jelas/nyata)."
+        },
+        {
+            label: "Al-Qur'an & Hadis — QS. Al Baqarah: 155",
+            text: "Budi memiliki usaha konveksi yang tiba-tiba bangkrut. Namun ia tetap menjalankan shalat dan bersyukur kepada Allah. Sikap Budi mencerminkan makna QS. Al-Baqarah: 155 yaitu...",
+            options: [
+                "Ujian hidup dari Allah yang wajib dihadapi dengan sabar",
+                "Azab dari Allah karena Budi pernah berbuat salah",
+                "Bukti bahwa Allah tidak menyayangi Budi",
+                "Tanda bahwa berdagang konveksi haram dalam Islam",
+                "Kewajiban Budi untuk berhenti berusaha dan bertawakal saja"
+            ],
+            answer: 0,
+            pembahasan: "QS. Al Baqarah: 155 menjelaskan bahwa Allah pasti menguji hamba-Nya dengan berbagai cobaan. Sikap sabar dan tetap beribadah seperti yang dilakukan Budi adalah respons yang benar terhadap ujian tersebut."
+        },
+        {
+            label: "Al-Qur'an & Hadis — QS. Al Baqarah: 156",
+            text: "Tetangga Anda mengalami musibah kecelakaan sehingga mobilnya rusak parah. Sikap yang sesuai dengan ajaran Islam berdasarkan QS. Al-Baqarah: 156 adalah...",
+            options: [
+                "Mengatakan 'Itu sudah takdir, tidak usah dipikirkan'",
+                "Mengucapkan 'Inna lillahi wa inna ilaihi raji'un' dan membantu meringankan beban",
+                "Menyalahkan tetangga karena kurang hati-hati berkendara",
+                "Membiarkan saja karena itu urusan pribadi tetangga",
+                "Meminta ganti rugi kepada tetangga secara langsung"
+            ],
+            answer: 1,
+            pembahasan: "QS. Al Baqarah: 156 mengajarkan untuk mengucapkan 'Inna lillahi wa inna ilaihi raji'un' (Sesungguhnya kita milik Allah dan kepada-Nya kita kembali) saat mendapat musibah, sekaligus menunjukkan kepedulian sosial."
+        },
+        {
+            label: "Al-Qur'an & Hadis — QS. Al Baqarah: 155",
+            text: "Seorang petani sudah bekerja keras membersihkan ladangnya, namun tanamannya gagal panen karena serangan hama besar. Hal ini mengajarkan bahwa ujian dari Allah berupa...",
+            options: [
+                "Kehilangan harta (hasil panen) sebagai bentuk ujian untuk meningkatkan kesabaran",
+                "Bukti bahwa petani tersebut tidak pandai bercocok tanam",
+                "Tanda bahwa Allah melarang profesi petani",
+                "Bentuk azab yang tidak bisa dihindari lagi",
+                "Kewajiban petani untuk pindah ke profesi lain"
+            ],
+            answer: 0,
+            pembahasan: "Kehilangan harta/hasil panen adalah salah satu bentuk ujian yang disebutkan dalam QS. Al Baqarah: 155. Ujian ini bukan berarti Allah murka, melainkan sarana untuk meningkatkan kesabaran dan keimanan seorang hamba."
+        },
+        {
+            label: "Al-Qur'an & Hadis — QS. Al Baqarah: 155-156",
+            text: "Seorang siswa rajin shalat berjamaah dan belajar, meskipun banyak temannya yang mengejek dan malas. Sikap siswa tersebut berkorelasi dengan kandungan QS. Al Baqarah: 155-156 tentang...",
+            options: [
+                "Menjaga keimanan dan kesabaran di tengah ujian dan tekanan lingkungan",
+                "Sombong karena merasa paling baik di antara teman-temannya",
+                "Harus memaksa teman-temannya untuk mengikuti kebiasaannya",
+                "Wajib pindah sekolah agar bisa beribadah dengan tenang",
+                "Menjauhi pergaulan sama sekali demi menjaga keimanan"
+            ],
+            answer: 0,
+            pembahasan: "Ayat 155-156 QS. Al Baqarah mengajarkan ketabahan menghadapi ujian. Siswa yang tetap istiqamah beribadah meski ditekan lingkungan menunjukkan implementasi kesabaran dan keimanan yang kuat."
+        },
+        {
+            label: "Al-Qur'an & Hadis — QS. Ibrahim: 9",
+            text: "Potongan QS. Ibrahim: 9 'لِتُنذِرَ قَوْمًا مَّا أُنذِرَ آبَاؤُهُمْ فَهُمْ غَافِلُونَ' memiliki terjemahan yang tepat, yaitu...",
+            options: [
+                "Untuk memberi peringatan kepada suatu kaum yang belum pernah diberi peringatan, sehingga mereka lalai",
+                "Untuk menghukum kaum yang telah meninggalkan peringatan para nabi",
+                "Agar kamu menjadi pemimpin bagi kaum yang lalai",
+                "Untuk memberi kabar gembira kepada kaum yang beriman",
+                "Supaya kaum tersebut mengetahui kesalahan nenek moyang mereka"
+            ],
+            answer: 0,
+            pembahasan: "Ayat ini menjelaskan tujuan diutusnya Rasul, yaitu memberi peringatan kepada kaum yang belum pernah mendapat peringatan dari para nabi sebelumnya, sehingga mereka dalam keadaan lalai (ghafliin)."
+        },
+        {
+            label: "Akidah — Sifat Zuhud",
+            text: "Seseorang yang memiliki sifat zuhud dalam kehidupannya akan menunjukkan ciri-ciri...",
+            options: [
+                "Menolak semua harta dan memilih hidup miskin absolut",
+                "Tidak pernah bekerja dan hanya beribadah sepanjang hari",
+                "Tidak tamak terhadap dunia, namun tetap bekerja keras dan bersyukur",
+                "Memisahkan diri dari masyarakat dan tinggal di gua",
+                "Menganggap semua kenikmatan dunia sebagai haram"
+            ],
+            answer: 2,
+            pembahasan: "Zuhud bukan berarti meninggalkan dunia sama sekali, melainkan hati tidak terikat berlebihan pada dunia. Seorang yang zuhud tetap bekerja, menikmati halal, tapi tidak tamak dan selalu bersyukur kepada Allah."
+        },
+        {
+            label: "Akidah — Malu sebagai Cabang Iman",
+            text: "Mana di antara perilaku berikut yang menunjukkan 'malu' sebagai cabang iman?",
+            options: [
+                "Tidak mau presentasi di kelas karena takut salah",
+                "Merasa risih dan menutup aurat ketika ada orang lain yang melihat",
+                "Tidak mau bertanya kepada guru karena dianggap memalukan",
+                "Menghindari pertemanan agar tidak dievaluasi orang lain",
+                "Menolak tugas kelompok karena malas bertemu orang"
+            ],
+            answer: 1,
+            pembahasan: "Malu sebagai cabang iman adalah malu yang positif, yaitu malu untuk berbuat maksiat, malu untuk membuka aurat, dan malu melanggar aturan Allah. Bukan malu dalam hal yang positif seperti bertanya atau berprestasi."
+        },
+        {
+            label: "Akidah — Iman, Islam, Ihsan",
+            text: "Dalam hadis disebutkan 'Muslim yang terbaik adalah yang memberi keamanan bagi orang lain...' Sikap yang mencerminkan hadis tersebut di lingkungan sekolah adalah...",
+            options: [
+                "Hanya bergaul dengan sesama muslim saja",
+                "Tidak melakukan perundungan dan menyayangi teman tanpa membedakan latar belakang",
+                "Melaporkan semua kesalahan teman kepada guru",
+                "Mendiamkan teman yang berbuat salah agar tidak konflik",
+                "Membuat kelompok eksklusif untuk menjaga keamanan"
+            ],
+            answer: 1,
+            pembahasan: "Hadis tentang muslim terbaik adalah yang lidah dan tangannya tidak menyakiti orang lain. Di sekolah, ini diwujudkan dengan tidak membully, tidak merundung, dan menyayangi semua teman tanpa diskriminasi."
+        },
+        {
+            label: "Akidah — Makna Islam Global",
+            text: "Kata 'Islam' secara harfiah berarti tunduk dan patuh. Kontekstualisasi makna Islam dalam kehidupan global saat ini adalah...",
+            options: [
+                "Menciptakan kedamaian dunia tanpa memaksa orang lain masuk Islam (Rahmatan lil 'Alamin)",
+                "Mewajibkan semua negara menerapkan hukum Islam secara langsung",
+                "Memisahkan diri dari pergaulan internasional yang tidak Islami",
+                "Menyebarluaskan Islam hanya melalui kekuatan militer",
+                "Membatasi interaksi muslim hanya dengan sesama muslim"
+            ],
+            answer: 0,
+            pembahasan: "Islam sebagai rahmatan lil 'alamin (rahmat bagi seluruh alam) menunjukkan bahwa ajaran Islam membawa kedamaian universal. QS. Al Baqarah: 256 menegaskan tidak ada paksaan dalam beragama."
+        },
+        {
+            label: "Akidah — Makna Iman, Islam, Ihsan",
+            text: "Urutan makna yang tepat dari konsep Iman, Islam, dan Ihsan adalah...",
+            options: [
+                "Meyakini dalam hati, melaksanakan rukun Islam, dan menyempurnakan ibadah seolah-olah melihat Allah",
+                "Melaksanakan shalat, membayar zakat, dan puasa ramadan",
+                "Berbuat baik kepada sesama, rajin beribadah, dan mengaji Al-Qur'an",
+                "Menyembah Allah, mengikuti sunnah Rasul, dan berdakwah",
+                "Percaya pada Allah, taat pada orang tua, dan belajar dengan giat"
+            ],
+            answer: 0,
+            pembahasan: "Iman = meyakini di hati, Islam = melaksanakan syariat (rukun Islam), Ihsan = menyempurnakan ibadah dengan kesadaran penuh bahwa Allah selalu mengawasi (muraqabah). Ketiganya saling berkaitan."
+        },
+        {
+            label: "Akidah — Kisah Rasulullah & Pengemis Buta",
+            text: "Rasulullah SAW rela memberi makanan dan membantu seorang pengemis buta Yahudi yang rutin mencela beliau. Keteladanan utama dari kisah ini adalah...",
+            options: [
+                "Kita wajib membantu orang Yahudi lebih dari membantu sesama muslim",
+                "Sikap kepedulian sosial dan berbuat baik tanpa membedakan agama dan status",
+                "Rasulullah menyesal karena tidak bisa membantu lebih banyak",
+                "Menunjukkan bahwa agama Yahudi lebih baik dari yang lain",
+                "Kita boleh membalas keburukan dengan keburukan yang sama"
+            ],
+            answer: 1,
+            pembahasan: "Kisah ini mengajarkan bahwa kebaikan dalam Islam bersifat universal. Rasulullah tidak membeda-bedakan penerima kebaikan berdasarkan agama, suku, atau status sosial. Ini adalah puncak akhlakul karimah."
+        },
+        {
+            label: "Akidah — Definisi Iman",
+            text: "Menurut Ahlussunnah Wal Jamaah, definisi yang paling tepat tentang iman adalah...",
+            options: [
+                "Hanya keyakinan di dalam hati saja",
+                "Hanya mengucapkan syahadat dengan lisan",
+                "Percaya di dalam hati, diucapkan dengan lisan, dan diamalkan dengan anggota tubuh",
+                "Melakukan amal ibadah sebanyak-banyaknya tanpa perlu keyakinan",
+                "Mengikuti semua tradisi nenek moyang dengan taat"
+            ],
+            answer: 2,
+            pembahasan: "Menurut Ahlussunnah Wal Jamaah, iman terdiri dari tiga komponen: pembenaran di hati, pengakuan dengan lisan, dan pelaksanaan dengan anggota tubuh (amal). Ketiganya saling berkaitan dan tidak bisa dipisahkan."
+        },
+        {
+            label: "Akidah — Dinamika Keimanan",
+            text: "Dinamika keimanan seseorang dapat berupa bertambah dan berkurangnya iman. Contoh bentuk peningkatan iman adalah...",
+            options: [
+                "Semakin khusyuk dan tekun beribadah setelah mendengar ceramah",
+                "Merasa hebat karena bisa hafal banyak ayat Al-Qur'an",
+                "Meninggalkan pekerjaan dunia untuk fokus ibadah saja",
+                "Menghakimi orang lain yang dianggap kurang beriman",
+                "Memaksa diri beribadah melebihi kemampuan tubuh"
+            ],
+            answer: 0,
+            pembahasan: "Iman bisa bertambah dengan ketaatan (ta'at) dan berkurang dengan kemaksiatan (ma'siyat). Contoh peningkatan iman: semakin khusyuk ibadah, menangis karena takut Allah, dan gemar berbuat kebaikan setelah mendapat ilmu."
+        },
+        {
+            label: "Akidah — Hadis Ihsan",
+            text: "Hadis Jibril menyebutkan: 'Kamu menyembah Allah seolah-olah kamu melihat-Nya, dan jika kamu tidak melihat-Nya maka sesungguhnya...' Lengkapi kalimat hadis tersebut!",
+            options: [
+                "Dia tidak mengetahuimu",
+                "Dia melihatmu",
+                "Dia mengujimu",
+                "Dia mencintaimu",
+                "Dia memaafkanmu"
+            ],
+            answer: 1,
+            pembahasan: "Lengkapnya hadis: '...maka sesungguhnya Dia melihatmu.' Ini menunjukkan konsep muraqabah (pengawasan) bahwa seorang mukmin harus menyadari Allah selalu mengawasi segala gerak-geriknya."
+        },
+        {
+            label: "Akidah — Sikap Ihsan",
+            text: "Seorang kurir mengantarkan paket dengan sangat hati-hati di tengah hujan deras agar barang tidak rusak, meskipun tidak ada orang yang mengawasinya. Sikap kurir ini merupakan penjabaran dari...",
+            options: [
+                "Iman karena percaya pada Allah",
+                "Islam karena menunaikan pekerjaan",
+                "Ihsan karena berbuat sebaik-baiknya dengan kesadaran Allah Maha Melihat",
+                "Tawakkal karena menyerahkan hasil paket kepada Allah",
+                "Sabar karena bekerja di tengah hujan"
+            ],
+            answer: 2,
+            pembahasan: "Ihsan adalah melakukan segala sesuatu dengan sebaik mungkin karena kesadaran bahwa Allah selalu mengawasi. Kurir yang bekerja jujur tanpa pengawasan manusia menunjukkan sikap ihsan dalam pekerjaan."
+        },
+        {
+            label: "Akhlak — Minuman Keras",
+            text: "Di sebuah pesta, seorang teman menawarkan minuman keras dengan alasan hanya sekadar mencicipi dan tidak akan membuat mabuk. Sikap kita seharusnya...",
+            options: [
+                "Mencicipi sedikit saja agar tidak mengecewakan teman",
+                "Membiarkan teman yang minum asal kita tidak ikut",
+                "Menolak dengan tegas karena minuman keras adalah haram dan pintu dosa lainnya",
+                "Minum tapi dengan takaran yang sangat sedikit",
+                "Meminta teman minum di tempat tersembunyi"
+            ],
+            answer: 2,
+            pembahasan: "Minuman keras (khamr) adalah haram dalam Islam. Rasulullah SAW bersabda bahwa segala yang memabukkan adalah haram. Islam melarang bahkan sedikit pun karena khamr adalah 'ummul khabaits' (induk segala keburukan)."
+        },
+        {
+            label: "Akhlak — Adab Media Sosial",
+            text: "Berikut ini yang termasuk rambu-rambu bermedia sosial menurut pandangan Islam adalah...",
+            options: [
+                "Boleh membagikan apapun asal tidak diketahui identitasnya",
+                "Tidak menyebarkan berita bohong (hoaks) dan ujaran kebencian",
+                "Wajib membagikan semua informasi yang diterima",
+                "Diperbolehkan menghina orang lain secara anonim",
+                "Tidak boleh menggunakan media sosial sama sekali"
+            ],
+            answer: 1,
+            pembahasan: "Islam mengajarkan untuk selalu berkata benar (shidq) dan menjaga lisan. Di media sosial, ini berarti tidak menyebarkan hoaks, ujaran kebencian, gosip, dan konten negatif lainnya. Perbuatan ini termasuk menjaga kehormatan orang lain."
+        },
+        {
+            label: "Akhlak — Manfaat Media Sosial",
+            text: "Rizki menggunakan media sosial untuk memposting kajian ilmu dan membuka donasi bagi korban bencana alam. Manfaat yang dilakukan Rizki adalah...",
+            options: [
+                "Hanya untuk meningkatkan followers dan popularitas",
+                "Menyebarluaskan dakwah dan mempermudah silaturahmi serta kebaikan sosial",
+                "Membuktikan bahwa Rizki lebih baik dari orang lain",
+                "Memancing simpati agar mendapat pujian dari netizen",
+                "Menunjukkan kekayaan Rizki di media sosial"
+            ],
+            answer: 1,
+            pembahasan: "Media sosial jika digunakan dengan benar bisa menjadi sarana dakwah, silaturahmi, dan galang dana untuk kebaikan. Ini sesuai dengan konsep amar ma'ruf nahi munkar yang bisa diperluas melalui teknologi digital."
+        },
+        {
+            label: "Akhlak — Sifat Munafik",
+            text: "Snouck Hurgronje adalah seorang orientalis Belanda yang berpura-pura dekat dengan para ulama untuk mencari kelemahan perjuangan umat Islam. Sifat yang dimiliki tokoh tersebut dalam pandangan Islam adalah...",
+            options: [
+                "Munafik karena menyembunyikan kebencian dan tujuan buruk di balik kedekatan",
+                "Toleran karena mau bergaul dengan ulama Islam",
+                "Cerdas karena berhasil menipu para ulama",
+                "Bijaksana karena menggunakan cara damai",
+                "Adil karena mempelajari Islam secara mendalam"
+            ],
+            answer: 0,
+            pembahasan: "Munafik (nifaq) adalah menyembunyikan kekafiran di dalam hati sambil menampakkan keislaman. Snouck Hurgronje menyembunyikan tujuan jahat (melemahkan Islam) di balik kedekatan dengan ulama, ini adalah bentuk nifaq praktis."
+        },
+        {
+            label: "Akhlak — Ciri Munafik dalam Hadis",
+            text: "Hadis Nabi menyebutkan tanda orang munafik: jika berbicara berdusta, jika berjanji mengingkari, dan jika diberi amanat berkhianat. Jika dikaitkan dengan fenomena korupsi, sikap yang sesuai hadis tersebut adalah...",
+            options: [
+                "Mengingkari janji saat kampanye dan mengkhianati amanah rakyat",
+                "Membangun infrastruktur untuk kepentingan rakyat",
+                "Mengakui kesalahan dan bertanggung jawab sepenuhnya",
+                "Bekerja keras untuk memenuhi semua janji kampanye",
+                "Minta maaf tapi tetap melakukan kesalahan yang sama"
+            ],
+            answer: 0,
+            pembahasan: "Koruptor menunjukkan tiga ciri munafik: berdusta (tidak jujur soal keuangan), mengingkari janji (janji saat kampanye), dan berkhianat terhadap amanah (jabatan yang dipercayakan rakyat)."
+        },
+        {
+            label: "Akhlak — Karakteristik Munafik",
+            text: "Di kelas, Andi mengaku baik dan ramah di depan guru, namun saat guru tidak ada dia sering membully temannya. Andi menunjukkan karakteristik...",
+            options: [
+                "Munafik karena berbeda sikap di depan dan di belakang",
+                "Pintar karena bisa menyesuaikan diri dengan situasi",
+                "Cerdas karena tahu kapan harus baik dan kapan tidak",
+                "Normal karena semua orang juga seperti itu",
+                "Sabar karena menahan diri saat ada guru"
+            ],
+            answer: 0,
+            pembahasan: "Nifaq secara bahasa berarti menunjukkan sesuatu yang berbeda dari yang tersembunyi. Andi yang baik di depan guru tapi berbuat buruk saat tidak diawasi menunjukkan sifat munafik yang harus dijauhi."
+        },
+        {
+            label: "Akhlak — Dampak Teknologi pada Karakter",
+            text: "Kemajuan teknologi seperti game online yang berlebihan tanpa filter waktu dapat berdampak pada karakter seseorang menjadi...",
+            options: [
+                "Semakin disiplin dan teratur dalam hidup",
+                "Individualistik, malas, dan lalai dari kewajiban ibadah",
+                "Lebih kreatif dan inovatif dalam belajar",
+                "Mudah bergaul dengan berbagai kalangan",
+                "Semakin cerdas dalam memecahkan masalah"
+            ],
+            answer: 1,
+            pembahasan: "Penggunaan teknologi yang berlebihan tanpa pengendalian dapat membuat seseorang individualistik, malas, lalai dari ibadah, dan terjerumus pada perilaku negatif. Islam mengajarkan keseimbangan dalam segala hal (wasathiyyah)."
+        },
+        {
+            label: "Akhlak — Perilaku Bertentangan dengan Agama",
+            text: "Perilaku yang sangat bertentangan dengan ajaran Islam dalam berinteraksi sosial adalah...",
+            options: [
+                "Menyapa dan tersenyum saat bertemu teman",
+                "Mengunjungi teman yang sedang sakit",
+                "Menggunjing (ghibah) dan mencela keburukan orang lain di belakang",
+                "Memberikan makanan kepada tetangga yang membutuhkan",
+                "Menyelesaikan masalah dengan musyawarah"
+            ],
+            answer: 2,
+            pembahasan: "Ghibah (menggunjing) dan namimah (mencela di belakang) adalah dosa besar yang dianalogikan Rasulullah seperti memakan daging saudara yang sudah mati. Keduanya sangat dilarang dalam Islam karena merusak tali silaturahmi."
+        },
+        {
+            label: "Akhlak — Tanda Keras Hati",
+            text: "Tanda-tanda seseorang terkena penyakit hati 'qaswatul qalb' (keras hati) adalah...",
+            options: [
+                "Sering menangis karena teringat dosa-dosanya",
+                "Tidak tergerak hatinya untuk menangis atau khusyuk saat mendengar ayat Al-Qur'an",
+                "Senantiasa berdzikir dan berbuat baik kepada sesama",
+                "Merasa rendah diri dan selalu meminta maaf",
+                "Rajin membaca Al-Qur'an setiap hari"
+            ],
+            answer: 1,
+            pembahasan: "Qaswatul qalb (keras hati) ditandai dengan tidak adanya rasa sensitivitas saat mendengar ayat Al-Qur'an, malas beribadah, dan merasa tidak butuh petunjuk Allah. Allah menyebut orang yang hatinya keras lebih keras dari batu (QS. Al Baqarah: 74)."
+        },
+        {
+            label: "Akhlak — Solusi Penyakit Hati",
+            text: "Rasa dengki, sombong, dan riya' adalah penyakit hati yang merusak amal. Solusi utama untuk menyembuhkan penyakit hati tersebut adalah...",
+            options: [
+                "Menarik diri dari pergaulan dan tidak berinteraksi",
+                "Banyak berdzikir, muhasabah (introspeksi diri), dan mendalami ilmu agama",
+                "Hanya beribadah tanpa memperdalam ilmu",
+                "Membiarkan saja karena semua orang pasti punya penyakit hati",
+                "Mencari kesenangan duniawi agar lupa dengan penyakit hati"
+            ],
+            answer: 1,
+            pembahasan: "Penyakit hati disembuhkan dengan: dzikir (mengingat Allah), muhasabah (mengevaluasi diri), mendalami ilmu agama, memperbanyak istighfar, dan selalu berdoa kepada Allah agar diberi hati yang bersih (qalbun salim)."
+        },
+        {
+            label: "Fiqih — Adab Khutbah",
+            text: "Saat Jumat, banyak anak muda yang bermain handphone dan berbicara sendiri saat khotib sedang berkhutbah. Sikap yang benar sesuai hadis adalah...",
+            options: [
+                "Boleh berbicara pelan asal tidak mengganggu orang lain",
+                "Bermain handphone tidak masalah selama masih mendengar sedikit",
+                "Diam mendengarkan dengan khushuk dan tidak melakukan aktivitas lainnya",
+                "Keluar dari masjid jika merasa tidak tertarik dengan khutbah",
+                "Tidur saja karena sudah mengantuk"
+            ],
+            answer: 2,
+            pembahasan: "Hadis Nabi sangat tegas: 'Jika kamu berkata kepada temanmu Diamlah pada hari Jumat saat imam berkhutbah, maka kamu telah berbuat sia-sia.' Ini menunjukkan bahwa diam total dan mendengarkan adalah kewajiban saat khutbah."
+        },
+        {
+            label: "Fiqih — Rukun Nikah",
+            text: "Rina dan Budi akan menikah. Mereka sudah menyiapkan mahar, memilih tanggal, dan mendekorasi gedung mewah. Namun pernikahan tersebut tidak sah karena tidak hadir...",
+            options: [
+                "Mahar yang sangat mahal",
+                "Gedung yang luas dan mewah",
+                "Dua orang saksi yang adil",
+                "Banyak undangan dan hiburan",
+                "Pakaian pengantin yang serasi"
+            ],
+            answer: 2,
+            pembahasan: "Rukun nikah ada 5: calon suami, calon istri, wali, dua saksi laki-laki yang adil, dan ijab kabul. Mahar, gedung, dan pakaian adalah sunnah atau adat, bukan rukun. Tanpa saksi, nikah tidak sah menurut syariat Islam."
+        },
+        {
+            label: "Fiqih — Hukum Waris",
+            text: "Dalam hukum waris Islam, terdapat golongan ahli waris yang mendapat bagian tertentu (fardhu) dan yang mendapat sisa harta setelah fardhu dibagikan. Golongan yang mendapat sisa harta disebut...",
+            options: [
+                "Ashabah",
+                "Fardhu",
+                "Muharrik",
+                "Mahjub",
+                "Mawla"
+            ],
+            answer: 0,
+            pembahasan: "Ashabah adalah ahli waris yang tidak mendapat bagian tertentu, melainkan mendapat sisa harta setelah seluruh ahli waris fardhu menerima bagiannya. Contoh ashabah: anak laki-laki, ayah kandung (dalam kondisi tertentu)."
+        },
+        {
+            label: "Fiqih — Pembagian Warisan",
+            text: "Seorang laki-laki meninggal dunia, meninggalkan seorang istri, seorang anak laki-laki, dan seorang ayah. Bagian warisan untuk istri dari harta suaminya adalah...",
+            options: [
+                "1/4",
+                "1/8",
+                "1/3",
+                "1/2",
+                "Tidak mendapat bagian"
+            ],
+            answer: 1,
+            pembahasan: "Menurut QS. An Nisa: 12, bagian istri adalah 1/8 jika almarhum meninggalkan anak. Jika tidak meninggalkan anak, bagiannya 1/4. Karena dalam soal ini ada anak laki-laki, maka istri mendapat 1/8."
+        },
+        {
+            label: "Fiqih — Hikmah Waris",
+            text: "Hikmah dibalik ketentuan pembagian warisan yang sangat detail dalam Islam adalah...",
+            options: [
+                "Membuat proses pembagian harta menjadi sangat rumit",
+                "Mencegah terjadinya permusuhan dan menjamin keadilan ekonomi dalam keluarga",
+                "Memberikan keuntungan lebih besar pada laki-laki saja",
+                "Membatasi hak perempuan dalam memiliki harta",
+                "Mendorong keluarga untuk selalu berlitigasi di pengadilan"
+            ],
+            answer: 1,
+            pembahasan: "Hikmah waris Islam: mencegah perselisihan keluarga, menjamin keadilan sesuai porsi masing-masing, memberikan perlindungan ekonomi bagi yang lemah (anak, istri), dan menunjukkan keadilan Allah yang sempurna."
+        },
+        {
+            label: "SKI — Penyebaran Islam di Nusantara",
+            text: "Ajaran Islam dengan cepat diterima oleh masyarakat Nusantara pada abad ke-13 hingga 16. Faktor utamanya adalah karena...",
+            options: [
+                "Islam diajukan dengan cara damai, akomodatif terhadap budaya lokal, dan tidak membeda-bedakan kasta",
+                "Raja-raja Nusantara dipaksa memeluk Islam oleh pedagang Arab",
+                "Islam dibawa dengan kekerasan dan penaklukan militer",
+                "Masyarakat Nusantara sudah tidak percaya lagi dengan agama mereka",
+                "Semua ulama Islam berasal dari golongan bangsawan"
+            ],
+            answer: 0,
+            pembahasan: "Islam masuk Nusantara melalui jalur perdagangan yang damai. Para wali dan ulama menggunakan pendekatan akomodatif terhadap budaya lokal (wayang, gamelan, dsb), berbeda dengan sistem kasta yang menekan rakyat saat itu."
+        },
+        {
+            label: "SKI — Metode Penyebaran Islam",
+            text: "Kerajaan Islam seperti Demak, Aceh, dan Ternate menggunakan berbagai metode untuk menyebarkan Islam. Metode yang paling menonjol adalah...",
+            options: [
+                "Penaklukan militer dan pemaksaan agama",
+                "Melalui jalur perdagangan, pendidikan pesantren, perkawinan, dan kesenian",
+                "Hanya melalui dakwah verbal tanpa aksi nyata",
+                "Mengirimkan utusan ke negara-negara Eropa",
+                "Membangun banyak masjid tanpa kegiatan pendidikan"
+            ],
+            answer: 1,
+            pembahasan: "Metode penyebaran Islam di Nusantara sangat beragam: melalui jalur perdagangan (para pedagang muslim), pendidikan pesantren, perkawinan antarbudaya, kesenian (wayang, gamelan, batik), dan akulturasi budaya lokal."
+        },
+        {
+            label: "SKI — Organisasi Islam",
+            text: "Organisasi-organisasi Islam yang lahir pada masa pra dan pasca kemerdekaan yang sangat berperan dalam perjuangan bangsa di antaranya...",
+            options: [
+                "PDI, Golkar, dan PKB",
+                "Nahdlatul Ulama (NU), Muhammadiyah, dan Sarekat Islam",
+                "PGRI, KWI, dan PHRI",
+                "Budi Utomo, Jong Java, dan Jong Sumatranen Bond",
+                "PETA, Heiho, dan Romusha"
+            ],
+            answer: 1,
+            pembahasan: "Sarekat Islam (1911) adalah ormas Islam pertama yang bergerak dalam perjuangan politik dan ekonomi. Muhammadiyah (1912) dan NU (1926) berperan besar dalam pendidikan, sosial, dan perjuangan kemerdekaan Indonesia."
+        },
+        {
+            label: "SKI — Peran Muhammadiyah",
+            text: "Muhammadiyah memiliki kontribusi besar dalam memajukan umat, terutama di bidang...",
+            options: [
+                "Politik praktis dan kekuasaan pemerintahan",
+                "Pendidikan modern, kesehatan, dan sosial (sekolah, rumah sakit, panti asuhan)",
+                "Kesenian dan kebudayaan tradisional Jawa",
+                "Militer dan pertahanan keamanan",
+                "Perdagangan internasional dan ekspor"
+            ],
+            answer: 1,
+            pembahasan: "Muhammadiyah dikenal dengan gerakan pendidikan modern (mendirikan sekolah dari TK hingga perguruan tinggi), kesehatan (rumah sakit, PKU), dan sosial (panti asuhan, lazismu). Ini sesuai dengan visi tajdid (pembaruan) yang dibawa KH Ahmad Dahlan."
+        },
+        {
+            label: "SKI — Peran NU dalam Kemerdekaan",
+            text: "Peran penting Nahdlatul Ulama (NU) dalam merebut dan mempertahankan kemerdekaan Indonesia adalah...",
+            options: [
+                "Mengeluarkan resolusi jihad untuk melawan penjajah dan membentuk barisan pertahanan (Hizbullah)",
+                "Menyerahkan senjata kepada tentara Jepang",
+                "Memilih netral dan tidak ikut serta dalam perjuangan kemerdekaan",
+                "Bekerja sama dengan Belanda untuk membangun pemerintahan",
+                "Fokus pada pendidikan pesantren tanpa peduli politik"
+            ],
+            answer: 0,
+            pembahasan: "NU melalui Resolusi Jihad 22 Oktober 1945 yang dipimpin KH Hasyim Asy'ari menyerukan seluruh umat Islam berperang melawan penjajah. NU juga membentuk barisan Hizbullah dan membentuk Tentara Republik Indonesia (TRI) di berbagai daerah."
+        }
+    ];
+
+    // =============================================
+    // STATE VARIABEL
+    // =============================================
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let correctTotal = 0;
+    let wrongTotal = 0;
+    let results = []; // array of boolean: true = benar, false = salah
+    let timerInterval = null;
+    let timeRemaining = 50 * 60; // 50 menit dalam detik
+    let quizStarted = false;
+
+    // =============================================
+    // FUNGSI UTILITAS
+    // =============================================
+
+    // Acak urutan array (Fisher-Yates shuffle)
+    function shuffleArray(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    // Format detik ke MM:SS
+    function formatTime(seconds) {
+        const m = Math.floor(seconds / 60);
+        const s = seconds % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Tampilkan notifikasi toast
+    function showToast(msg, duration = 3000) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+        toastMsg.textContent = msg;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, duration);
+    }
+
+    // =============================================
+    // FUNGSI KUIS
+    // =============================================
+
+    function startQuiz() {
+        // Acak urutan soal
+        currentQuestions = shuffleArray(allQuestions);
+        currentIndex = 0;
+        correctTotal = 0;
+        wrongTotal = 0;
+        results = [];
+        timeRemaining = 50 * 60;
+        quizStarted = true;
+
+        // Sembunyikan layar mulai, tampilkan layar kuis
+        document.getElementById('startScreen').style.display = 'none';
+        document.getElementById('resultScreen').style.display = 'none';
+        document.getElementById('quizScreen').style.display = 'flex';
+
+        // Mulai timer
+        startTimer();
+
+        // Tampilkan soal pertama
+        renderQuestion();
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            updateTimerDisplay();
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                showToast('Waktu habis! Latihan selesai otomatis.');
+                setTimeout(() => showResults(), 1500);
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const display = document.getElementById('timerDisplay');
+        display.textContent = formatTime(timeRemaining);
+        // Peringatan jika kurang dari 5 menit
+        if (timeRemaining <= 300) {
+            display.classList.add('timer-warning');
+        } else {
+            display.classList.remove('timer-warning');
+        }
+    }
+
+    function renderQuestion() {
+        const q = currentQuestions[currentIndex];
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+
+        // Update counter & progress
+        document.getElementById('questionCounter').textContent = `${currentIndex + 1} / 40`;
+        document.getElementById('progressBar').style.width = `${((currentIndex) / 40) * 100}%`;
+        document.getElementById('correctCount').textContent = correctTotal;
+        document.getElementById('wrongCount').textContent = wrongTotal;
+
+        // Label soal
+        document.getElementById('questionLabel').textContent = q.label;
+
+        // Teks soal
+        document.getElementById('questionText').textContent = q.text;
+
+        // Sembunyikan feedback
+        document.getElementById('feedbackArea').style.display = 'none';
+
+        // Render opsi
+        const container = document.getElementById('optionsContainer');
+        container.innerHTML = '';
+        q.options.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn anim-fade-right';
+            btn.style.animationDelay = `${i * 0.08}s`;
+            btn.setAttribute('aria-label', `Pilihan ${letters[i]}: ${opt}`);
+            btn.innerHTML = `
+                <span class="option-letter">${letters[i]}</span>
+                <span>${opt}</span>
+            `;
+            btn.addEventListener('click', () => selectAnswer(i, btn));
+            container.appendChild(btn);
+        });
+
+        // Animasi masuk container
+        const questionContainer = document.getElementById('questionContainer');
+        questionContainer.classList.remove('anim-fade-up');
+        void questionContainer.offsetWidth; // trigger reflow
+        questionContainer.classList.add('anim-fade-up');
+    }
+
+    function selectAnswer(selectedIndex, selectedBtn) {
+        const q = currentQuestions[currentIndex];
+        const isCorrect = selectedIndex === q.answer;
+        const allBtns = document.querySelectorAll('.option-btn');
+
+        // Disable semua opsi
+        allBtns.forEach(btn => btn.classList.add('disabled'));
+
+        // Tandai jawaban yang dipilih
+        if (isCorrect) {
+            selectedBtn.classList.add('selected-correct');
+            correctTotal++;
+            results.push(true);
+        } else {
+            selectedBtn.classList.add('selected-wrong');
+            wrongTotal++;
+            results.push(false);
+            // Tandai jawaban yang benar
+            allBtns[q.answer].classList.add('show-correct');
+        }
+
+        // Update skor
+        document.getElementById('correctCount').textContent = correctTotal;
+        document.getElementById('wrongCount').textContent = wrongTotal;
+
+        // Tampilkan pembahasan
+        const feedbackArea = document.getElementById('feedbackArea');
+        document.getElementById('pembahasanText').textContent = q.pembahasan;
+
+        // Ubah teks tombol sesuai soal terakhir atau bukan
+        const nextBtn = document.getElementById('nextBtn');
+        if (currentIndex === 39) {
+            nextBtn.innerHTML = 'Lihat Hasil <i class="fas fa-trophy ml-2"></i>';
+        } else {
+            nextBtn.innerHTML = 'Selanjutnya <i class="fas fa-arrow-right ml-2"></i>';
+        }
+
+        feedbackArea.style.display = 'block';
+        feedbackArea.classList.remove('anim-pop');
+        void feedbackArea.offsetWidth;
+        feedbackArea.classList.add('anim-pop');
+    }
+
+    function nextQuestion() {
+        if (currentIndex < 39) {
+            currentIndex++;
+            renderQuestion();
+            // Scroll ke atas
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        // Hentikan timer
+        if (timerInterval) clearInterval(timerInterval);
+        quizStarted = false;
+
+        // Hitung waktu yang dipakai
+        const timeUsed = (50 * 60) - timeRemaining;
+
+        // Sembunyikan kuis, tampilkan hasil
+        document.getElementById('quizScreen').style.display = 'none';
+        document.getElementById('resultScreen').style.display = 'flex';
+
+        // Update progress bar ke 100%
+        document.getElementById('progressBar').style.width = '100%';
+
+        // Isi data hasil
+        document.getElementById('finalScore').textContent = correctTotal;
+        document.getElementById('finalCorrect').textContent = correctTotal;
+        document.getElementById('finalWrong').textContent = wrongTotal;
+        document.getElementById('finalTime').textContent = formatTime(timeUsed);
+
+        // Pesan dan judul berdasarkan skor
+        const pct = correctTotal / 40 * 100;
+        const titleEl = document.getElementById('resultTitle');
+        const msgEl = document.getElementById('resultMessage');
+
+        if (pct >= 90) {
+            titleEl.textContent = 'Luar Biasa!';
+            titleEl.style.color = '#22C55E';
+            msgEl.textContent = 'Kamu sudah sangat menguasai materi PAI. Pertahankan dan terus tingkatkan!';
+        } else if (pct >= 70) {
+            titleEl.textContent = 'Bagus!';
+            titleEl.style.color = 'var(--accent2)';
+            msgEl.textContent = 'Pemahaman kamu sudah cukup baik. Perkuat lagi pada bagian yang masih salah.';
+        } else if (pct >= 50) {
+            titleEl.textContent = 'Cukup';
+            titleEl.style.color = '#F59E0B';
+            msgEl.textContent = 'Ada beberapa materi yang perlu dipelajari lagi. Jangan menyerah, ulangi latihan!';
+        } else {
+            titleEl.textContent = 'Perlu Belajar Lagi';
+            titleEl.style.color = 'var(--wrong)';
+            msgEl.textContent = 'Jangan berkecil hati! Pelajari pembahasan setiap soal dan coba lagi dari awal.';
+        }
+
+        // Render grid nomor soal
+        const numGrid = document.getElementById('numGrid');
+        numGrid.innerHTML = '';
+        results.forEach((isCorrect, i) => {
+            const dot = document.createElement('div');
+            dot.className = `num-dot ${isCorrect ? 'answered-correct' : 'answered-wrong'}`;
+            dot.textContent = i + 1;
+            dot.title = `Soal ${i + 1}: ${isCorrect ? 'Benar' : 'Salah'}`;
+            numGrid.appendChild(dot);
+        });
+    }
+
+    function restartQuiz() {
+        document.getElementById('resultScreen').style.display = 'none';
+        document.getElementById('startScreen').style.display = 'flex';
+    }
+
+    // =============================================
+    // KEYBOARD SUPPORT
+    // =============================================
+    document.addEventListener('keydown', (e) => {
+        if (!quizStarted) return;
+
+        // Cek apakah feedback sudah tampil (sudah memilih jawaban)
+        const feedbackVisible = document.getElementById('feedbackArea').style.display !== 'none';
+
+        if (!feedbackVisible) {
+            // Keyboard A-E untuk memilih jawaban
+            const keyMap = { 'a': 0, 'b': 1, 'c': 2, 'd': 3, 'e': 4 };
+            const idx = keyMap[e.key.toLowerCase()];
+            if (idx !== undefined) {
+                const btns = document.querySelectorAll('.option-btn');
+                if (btns[idx] && !btns[idx].classList.contains('disabled')) {
+                    btns[idx].click();
+                }
+            }
+        } else {
+            // Enter atau spasi untuk lanjut
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                document.getElementById('nextBtn').click();
+            }
+        }
+    });
+    </script>
+</body>
+</html>
